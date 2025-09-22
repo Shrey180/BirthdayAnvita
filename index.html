@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Story Timeline - A Birthday Surprise</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@300;400;700&family=Sacramento&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Floating Balloons Animation -->
+    <div class="balloons-container">
+        <div class="balloon balloon-pink"></div>
+        <div class="balloon balloon-purple"></div>
+        <div class="balloon balloon-gold"></div>
+        <div class="balloon balloon-white"></div>
+        <div class="balloon balloon-pink balloon-delay-1"></div>
+        <div class="balloon balloon-purple balloon-delay-2"></div>
+        <div class="balloon balloon-gold balloon-delay-3"></div>
+    </div>
+
+    <!-- Falling Petals Animation -->
+    <div class="petals-container">
+        <div class="petal petal-1"></div>
+        <div class="petal petal-2"></div>
+        <div class="petal petal-3"></div>
+        <div class="petal petal-4"></div>
+        <div class="petal petal-5"></div>
+        <div class="petal petal-6"></div>
+        <div class="petal petal-7"></div>
+        <div class="petal petal-8"></div>
+    </div>
+
+    <!-- Landing Page -->
+    <div id="landing-page" class="page active">
+        <div class="landing-content">
+            <h1 class="landing-title">A Special Birthday Surprise</h1>
+            <h2 class="landing-subtitle">Our Love Story Timeline</h2>
+            <p class="landing-message">A journey through our beautiful memories together</p>
+            <button class="btn btn-primary landing-btn" id="begin-story-btn">
+                Begin Our Story
+                <span class="btn-heart">♥</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Timeline Page -->
+    <div id="timeline-page" class="page">
+        <div class="container">
+            <h1 class="page-title">Our Love Story Timeline</h1>
+            <div class="timeline">
+                <div class="timeline-line"></div>
+                
+                <!-- Timeline Milestones - Each milestone is clickable -->
+                <div class="milestone milestone-item" data-milestone="first-met">
+                    <div class="milestone-dot"></div>
+                    <div class="milestone-content">
+                        <h3>The Day We Met</h3>
+                        <span class="milestone-date">10th March 2024</span>
+                        <p class="milestone-preview">Click to see our first meeting story...</p>
+                    </div>
+                </div>
+
+                <div class="milestone milestone-item" data-milestone="first-heartbreak">
+                    <div class="milestone-dot"></div>
+                    <div class="milestone-content">
+                        <h3>The Giyu Saga</h3>
+                        <span class="milestone-date">When you told you've a bf🥀</span>
+                        <p class="milestone-preview">Click to see the dark times...</p>
+                    </div>
+                </div>
+
+                <div class="milestone milestone-item" data-milestone="first-kiss">
+                    <div class="milestone-dot"></div>
+                    <div class="milestone-content">
+                        <h3>First Kiss</h3>
+                        <span class="milestone-date">soon irl 🥀</span>
+                        <p class="milestone-preview">Click to see our first kiss moment...</p>
+                    </div>
+                </div>
+
+                <div class="milestone milestone-item" data-milestone="official">
+                    <div class="milestone-dot"></div>
+                    <div class="milestone-content">
+                        <h3>Becoming Official</h3>
+                        <span class="milestone-date">do we really need that 🥰</span>
+                        <p class="milestone-preview">Click to see when we became official...</p>
+                    </div>
+                </div>
+
+                <div class="milestone milestone-item milestone-special" data-milestone="love-game">
+                    <div class="milestone-dot milestone-dot-special"></div>
+                    <div class="milestone-content">
+                        <h3>💕 I Love You More Game 💕</h3>
+                        <span class="milestone-date">Right Now!</span>
+                        <p class="milestone-preview">Let's settle this once and for all... 😉</p>
+                    </div>
+                </div>
+
+                <div class="milestone milestone-item" data-milestone="birthdays">
+                    <div class="milestone-dot"></div>
+                    <div class="milestone-content">
+                        <h3>My Birthdays with You</h3>
+                        <span class="milestone-date">18th September</span>
+                        <p class="milestone-preview">Click to see our birthday memories...</p>
+                    </div>
+                </div>
+
+                <div class="milestone milestone-item milestone-special" data-milestone="birthday">
+                    <div class="milestone-dot milestone-dot-special"></div>
+                    <div class="milestone-content">
+                        <h3>Today - Your Special Day</h3>
+                        <span class="milestone-date">Today!</span>
+                        <p class="milestone-preview">Click for your birthday surprise! 🎉</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-secondary back-to-landing" id="back-to-landing-btn">
+                Back to Start
+            </button>
+        </div>
+    </div>
+
+    <!-- Milestone Detail Page -->
+    <div id="milestone-detail-page" class="page">
+        <div class="container">
+            <div class="milestone-detail">
+                <button class="btn btn-outline back-btn" id="back-to-timeline-btn">
+                    ← Back to Timeline
+                </button>
+                
+                <div class="milestone-detail-content">
+                    <div class="milestone-photo-frame">
+                        <div class="photo-placeholder" id="milestone-photo">
+                            <img id="milestone-image" style="display: none; width: 100%; height: 100%; object-fit: cover; border-radius: 15px; cursor: pointer;">
+                            <span id="photo-instruction">Add your photo here</span>
+                        </div>
+                    </div>
+                    
+                    <div class="milestone-info">
+                        <h1 id="milestone-title">Milestone Title</h1>
+                        <span id="milestone-date" class="detail-date">Date</span>
+                        <p id="milestone-description">Description will go here</p>
+                        
+                        <div class="navigation-buttons">
+                            <button class="btn btn-secondary" id="prev-btn" style="display: none;">
+                                ← Previous Memory
+                            </button>
+                            <button class="btn btn-secondary" id="next-btn" style="display: none;">
+                                Next Memory →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Love Game Page -->
+    <div id="love-game-page" class="page">
+        <div class="love-game-content">
+            <div class="confetti-container">
+                <div class="confetti"></div>
+                <div class="confetti"></div>
+                <div class="confetti"></div>
+                <div class="confetti"></div>
+                <div class="confetti"></div>
+            </div>
+            
+            <h1 class="game-title">💕 I Love You More Game 💕</h1>
+            
+            <div class="game-container">
+                <div class="game-question">
+                    <p>Let's settle this once and for all... who loves who more? 😉</p>
+                </div>
+                
+                <div class="game-buttons">
+                    <button class="btn game-btn" id="you-love-more">
+                        You Love Me More! 💖
+                    </button>
+                    <button class="btn game-btn" id="i-love-more">
+                        I Love You More! 💕
+                    </button>
+                </div>
+                
+                <div class="game-result" id="game-result" style="display: none;">
+                    <div class="result-content">
+                        <h2 id="result-title"></h2>
+                        <p id="result-message"></p>
+                        <button class="btn btn-primary" id="play-again-btn">Play Again! 😄</button>
+                        <button class="btn btn-secondary" id="game-back-to-timeline">Back to Timeline</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Birthday Surprise Page -->
+    <div id="birthday-page" class="page">
+        <div class="birthday-content">
+            <!-- Confetti Animation -->
+            <div class="confetti-container">
+                <div class="confetti"></div>
+                <div class="confetti"></div>
+                <div class="confetti"></div>
+                <div class="confetti"></div>
+                <div class="confetti"></div>
+                <div class="confetti"></div>
+                <div class="confetti"></div>
+                <div class="confetti"></div>
+                <div class="confetti"></div>
+                <div class="confetti"></div>
+            </div>
+
+            <h1 class="birthday-title">Happy Birthday Beautiful! 🎉</h1>
+            
+            <div class="heart-collage">
+                <div class="heart-shape">
+                    <div class="photo-spot photo-1">
+                        <span>Photo 1</span>
+                    </div>
+                    <div class="photo-spot photo-2">
+                        <span>Photo 2</span>
+                    </div>
+                    <div class="photo-spot photo-3">
+                        <span>Photo 3</span>
+                    </div>
+                    <div class="photo-spot photo-4">
+                        <span>Photo 4</span>
+                    </div>
+                    <div class="photo-spot photo-5">
+                        <span>Photo 5</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="birthday-message">
+                <p>Today is your special day, and I wanted to create something as beautiful as you are. Thank you for being the most amazing person in my life. Every day with you is a celebration! Here's to many more birthdays together! 💕🎉✨</p>
+                <p class="message-signature">With all my love, yours cutupie ♥</p>
+            </div>
+
+            <div class="birthday-buttons">
+                <button class="btn btn-primary" id="birthday-relive-memories">
+                    Relive Our Memories
+                </button>
+                <button class="btn btn-secondary" id="birthday-start-over">
+                    Start Over
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Enlargement Modal -->
+    <div id="image-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="image-modal-content">
+            <button class="close-btn" id="close-modal-btn">×</button>
+            <img id="enlarged-image" alt="Enlarged photo">
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
