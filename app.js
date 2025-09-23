@@ -26,7 +26,8 @@ const milestones = [
         title: "Becoming Official",
         date: "do we really need that 🥰", 
         description: "I'll never, ever forget the day you proposed to me. You were so brave and I was so… well, me. When you told me what you were feeling, I panicked. My brain went into overdrive and I told you to wait for a few months until I was \"ready.\" It was the most unromantic response in the history of romance, and I know I'll never live that down. But in my defense, I was already so incredibly yours. I was just so impatient to make it my idea, to be the one to shout it from the rooftops. I tried to be patient for a few weeks, but honestly, I couldn't handle it. Every day felt like a month. I was so excited to tell the entire world that you were mine that I couldn't even bother with a grand gesture. I just \"declared\" our relationship in the most unceremonious, unromantic way possible. It wasn't a planned speech or a fancy proposal. It was just a chaotic, impatient declaration because I couldn't wait another second. Our story isn't a fairytale. It's full of chaos, laughter, and so much impatience. But it's perfectly us. And I've spent every day since trying to make up for my terrible timing by proposing to you a million times over. Mwahsssss to the birthday girlllll",
-        image: "https://media.discordapp.net/attachments/1280093329517838396/1419765175988523128/image.png?ex=68d2f2db&is=68d1a15b&hm=821b82ac9075db763a60d46e1e6f621692f74eb955ed9be8685eb7e9e640d9&=&format=webp&quality=lossless&width=488&height=108"
+        image: "https://media.discordapp.net/attachments/1280093329517838396/1419768198693130262/IMG_20250923_010139_413.jpg?ex=68d39e6c&is=68d24cec&hm=7bf49cdf3d4f0172e5583c53f1b433a4a1361a01b5db95c89fa42503a505a4a7&=&format=webp&width=448&height=797",
+        rotateHorizontal: true
     },
     {
         id: "love-game",
@@ -158,6 +159,16 @@ function loadMilestoneDetail(index) {
         milestoneImageElement.src = milestone.image;
         milestoneImageElement.style.display = 'block';
         photoInstructionElement.style.display = 'none';
+        // Rotate image for 'Becoming Official' milestone
+        if (milestone.rotateHorizontal) {
+            milestoneImageElement.style.transform = 'rotate(90deg)';
+            milestoneImageElement.style.width = '100%';
+            milestoneImageElement.style.height = 'auto';
+        } else {
+            milestoneImageElement.style.transform = '';
+            milestoneImageElement.style.width = '100%';
+            milestoneImageElement.style.height = '100%';
+        }
         // Add click event to enlarge image
         milestoneImageElement.onclick = function() {
             enlargeImage(milestoneImageElement);
@@ -243,7 +254,7 @@ function gameChoice(choice) {
         window.loveCount++;
         const tease = teaseMessages[Math.floor(Math.random() * teaseMessages.length)];
         resultTitle.textContent = `I Love You More! Count: ${window.loveCount}`;
-        resultMessage.innerHTML = `<span id='love-timer'>Time: ${window.loveTimer}s</span><br>${tease}<br><button class='btn btn-primary' id='play-again-btn'>Play Again! 😄</button><button class='btn btn-secondary' id='next-memory-btn'>Next Memory →</button>`;
+    resultMessage.innerHTML = `<span id='love-timer'>Time: ${window.loveTimer}s</span><br>${tease}<br><button class='btn btn-secondary' id='next-memory-btn'>Next Memory →</button>`;
         gameButtons.style.display = 'none';
         gameResult.style.display = 'block';
         createHeartParticles(window.innerWidth / 2, window.innerHeight / 2);
@@ -281,7 +292,7 @@ function gameChoice(choice) {
                 nextMemoryBtn.addEventListener('click', function(e) {
                     e.preventDefault();
                     clearInterval(nextMemoryBtnInterval);
-                    // Redirect to 'My Birthdays with You' milestone
+                    // Always redirect to 'My Birthdays with You' milestone
                     navigateToMilestone('birthdays');
                 });
                 clearInterval(nextMemoryBtnInterval);
@@ -307,7 +318,19 @@ function enlargeImage(img) {
     
     if (modal && enlargedImg) {
         enlargedImg.src = img.src;
+        // If the current milestone is 'official', add horizontal class
+        const milestoneTitle = document.getElementById('milestone-title');
+        if (milestoneTitle && milestoneTitle.textContent === 'Becoming Official') {
+            enlargedImg.classList.add('horizontal');
+        } else {
+            enlargedImg.classList.remove('horizontal');
+        }
         modal.classList.remove('hidden');
+        // Ensure close button works
+        const closeBtn = document.getElementById('close-modal-btn');
+        if (closeBtn) {
+            closeBtn.onclick = closeImageModal;
+        }
     }
 }
 

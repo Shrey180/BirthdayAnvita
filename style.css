@@ -1,3 +1,58 @@
+.heart-collage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 2rem 0;
+}
+
+.heart-shape {
+  position: relative;
+  width: 400px;
+  height: 400px;
+  margin: 0 auto;
+}
+
+.heart-photo {
+  position: absolute;
+  border-radius: 20px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.heart-photo:hover {
+  transform: scale(1.08);
+  z-index: 2;
+}
+.heart-photo-1 {
+  top: 40px;
+  left: 50px;
+  width: 120px;
+  height: 160px;
+}
+.heart-photo-2 {
+  top: 40px;
+  right: 50px;
+  width: 120px;
+  height: 160px;
+}
+.heart-photo-3 {
+  top: 160px;
+  left: 140px;
+  width: 120px;
+  height: 160px;
+}
+.heart-photo-4 {
+  top: 220px;
+  left: 80px;
+  width: 100px;
+  height: 120px;
+}
+.heart-photo-5 {
+  top: 220px;
+  right: 80px;
+  width: 100px;
+  height: 120px;
+}
 :root {
   /* Primitive Color Tokens */
   --color-white: rgba(255, 255, 255, 1);
@@ -902,13 +957,13 @@ body {
 }
 
 .petal-1 { left: 10%; animation-delay: 0s; background: var(--romantic-pink); }
-.petal-2 { left: 20%; animation-delay: -2s; background: var(--romantic-light-pink); }
-.petal-3 { left: 35%; animation-delay: -4s; background: var(--romantic-rose); }
-.petal-4 { left: 50%; animation-delay: -1s; background: var(--romantic-soft-purple); }
+.petal-2 { left: 20%; animation-delay: -2s; background: var(--romantic-gold); }
+.petal-3 { left: 35%; animation-delay: -4s; background: var(--romantic-pink); }
+.petal-4 { left: 50%; animation-delay: -1s; background: var(--romantic-gold); }
 .petal-5 { left: 65%; animation-delay: -3s; background: var(--romantic-pink); }
-.petal-6 { left: 75%; animation-delay: -5s; background: var(--romantic-light-pink); }
-.petal-7 { left: 85%; animation-delay: -6s; background: var(--romantic-rose); }
-.petal-8 { left: 95%; animation-delay: -7s; background: var(--romantic-soft-purple); }
+.petal-6 { left: 75%; animation-delay: -5s; background: var(--romantic-gold); }
+.petal-7 { left: 85%; animation-delay: -6s; background: var(--romantic-pink); }
+.petal-8 { left: 95%; animation-delay: -7s; background: var(--romantic-gold); }
 
 @keyframes fall {
   0% {
@@ -1466,6 +1521,14 @@ body {
   max-width: 100%;
   max-height: 100%;
   border-radius: 10px;
+}
+
+/* Rotated horizontal image for 'Becoming Official' milestone */
+#enlarged-image.horizontal {
+  transform: rotate(90deg);
+  width: auto;
+  height: 80vh;
+  display: block;
 }
 
 .close-btn {
