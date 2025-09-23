@@ -43,7 +43,8 @@ const milestones = [
         date: "18th September",
         description: "I've had a lot of birthdays in my life, but I can honestly say I had never felt so truly special until you came along. Before you, birthdays were just... days. They were fine, but they never felt like this. The last two birthdays you've given me have completely changed what the day means to me. I remember waking up and seeing everything you had planned, and it just completely blew me away. You didn't just get me a gift; you built entire worlds for me. The Discord servers, the custom edits, the curated songs you picked for me—it was more than just a gesture. It was you pouring your time, your creativity, and all of your love into making me feel like the most loved and blessed guy on the planet. I could feel your efforts and intentions in every single detail, and it made my heart feel so full. You made me feel seen and celebrated in a way I never even knew was possible. I'll never forget these past two birthdays, because they're a perfect example of why you're so incredible. And, just so you know, that rose you gave me? I treated that thing like a priceless relic. I kept it alive for three whole days! I was checking on it every few hours, and when it finally held on, I felt like a champion. Lesgooooooooo. Not to mention that this is nothing infront of what you have done for me on my birthdays. Just a small gesture for my pookie couch potato.",
         image: "https://media.discordapp.net/attachments/1332460335017230336/1332464995166064852/SPOILER_IMG-20230123-WA0022.png?ex=68d26afa&is=68d1197a&hm=aada1727f2ac6b53476110cfad0d04ffcad604e3edf3a6fe9eeaa186ad31a449&=&format=webp&quality=lossless&width=629&height=629"
-    },
+    }
+];
 
 function navigateNext() {
     if (currentMilestoneIndex < milestones.length - 1) {
