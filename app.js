@@ -277,11 +277,8 @@ function gameChoice(choice) {
                 nextMemoryBtn.addEventListener('click', function(e) {
                     e.preventDefault();
                     clearInterval(interval);
-                    // Redirect to the last milestone (birthday)
-                    const lastMilestone = milestones[milestones.length - 1];
-                    if (lastMilestone && lastMilestone.id) {
-                        navigateToMilestone(lastMilestone.id);
-                    }
+                    // Directly show the birthday page
+                    switchPage('birthday-page');
                     setTimeout(() => {
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                     }, 300);
