@@ -553,6 +553,32 @@ function createHeartParticles(x, y) {
 
 // Initialize the application when DOM is loaded
 document.addEventListener('DOMContentLoaded', function() {
+    // Add event listener for Back to Timeline button
+    const backToTimelineBtn = document.getElementById('back-to-timeline-btn');
+    if (backToTimelineBtn) {
+        backToTimelineBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            navigateToTimeline();
+        });
+    }
+
+    // Add event listener for Relive Our Memories button (assume last page has id 'relive-btn')
+    const reliveBtn = document.querySelector('button:contains("Relive Our Memories")');
+    if (reliveBtn) {
+        reliveBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            navigateToTimeline();
+        });
+    }
+
+    // Add event listener for Start Over button (assume last page has id 'birthday-start-over')
+    const startOverBtn = document.getElementById('birthday-start-over');
+    if (startOverBtn) {
+        startOverBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            navigateToLanding();
+        });
+    }
     console.log('DOM Content Loaded - Starting initialization');
     initializePages();
     setupMilestoneClickHandlers();
