@@ -14,8 +14,7 @@
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-}
-}
+  }
 
 .heart-photo {
   position: absolute;
@@ -1410,8 +1409,7 @@ body {
   position: relative;
   z-index: 35;
   margin-top: 3.5rem;
-}
-}
+  }
 
 .birthday-title {
   font-family: 'Sacramento', cursive;
@@ -1428,9 +1426,8 @@ body {
     margin-top: 4.5rem;
     font-size: 2.5rem;
     padding: 0 0.5rem;
+    }
   }
-}
-}
 
 /* Confetti Animation */
 .confetti-container {

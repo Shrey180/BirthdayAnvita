@@ -1,3 +1,14 @@
+// Robust page switching function
+function switchPage(pageId) {
+    const pages = document.querySelectorAll('.page');
+    pages.forEach(page => {
+        if (page.id === pageId) {
+            page.classList.add('active');
+        } else {
+            page.classList.remove('active');
+        }
+    });
+}
 // Milestone data - Photo Gallery removed, 4th image fixed, navigation buttons positioned below text
 const milestones = [
     {
