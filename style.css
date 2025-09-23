@@ -1418,9 +1418,18 @@ body {
   font-size: 4rem;
   color: var(--romantic-white);
   margin-bottom: 2.5rem;
-  margin-top: 1.5rem;
+  margin-top: 2.8rem;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
   animation: glow 2s ease-in-out infinite alternate;
+}
+
+@media (max-width: 600px) {
+  .birthday-title {
+    margin-top: 4.5rem;
+    font-size: 2.5rem;
+    padding: 0 0.5rem;
+  }
+}
 }
 
 /* Confetti Animation */
