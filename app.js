@@ -44,39 +44,8 @@ const milestones = [
         description: "I've had a lot of birthdays in my life, but I can honestly say I had never felt so truly special until you came along. Before you, birthdays were just... days. They were fine, but they never felt like this. The last two birthdays you've given me have completely changed what the day means to me. I remember waking up and seeing everything you had planned, and it just completely blew me away. You didn't just get me a gift; you built entire worlds for me. The Discord servers, the custom edits, the curated songs you picked for me—it was more than just a gesture. It was you pouring your time, your creativity, and all of your love into making me feel like the most loved and blessed guy on the planet. I could feel your efforts and intentions in every single detail, and it made my heart feel so full. You made me feel seen and celebrated in a way I never even knew was possible. I'll never forget these past two birthdays, because they're a perfect example of why you're so incredible. And, just so you know, that rose you gave me? I treated that thing like a priceless relic. I kept it alive for three whole days! I was checking on it every few hours, and when it finally held on, I felt like a champion. Lesgooooooooo. Not to mention that this is nothing infront of what you have done for me on my birthdays. Just a small gesture for my pookie couch potato.",
         image: "https://media.discordapp.net/attachments/1332460335017230336/1332464995166064852/SPOILER_IMG-20230123-WA0022.png?ex=68d26afa&is=68d1197a&hm=aada1727f2ac6b53476110cfad0d04ffcad604e3edf3a6fe9eeaa186ad31a449&=&format=webp&quality=lossless&width=629&height=629"
     },
-    {
-        id: "official",
-        title: "Becoming Official",
-        date: "do we really need that 🥰", 
-        description: "I'll never, ever forget the day you proposed to me. You were so brave and I was so… well, me. When you told me what you were feeling, I panicked. My brain went into overdrive and I told you to wait for a few months until I was \"ready.\" It was the most unromantic response in the history of romance, and I know I'll never live that down. But in my defense, I was already so incredibly yours. I was just so impatient to make it my idea, to be the one to shout it from the rooftops. I tried to be patient for a few weeks, but honestly, I couldn't handle it. Every day felt like a month. I was so excited to tell the entire world that you were mine that I couldn't even bother with a grand gesture. I just \"declared\" our relationship in the most unceremonious, unromantic way possible. It wasn't a planned speech or a fancy proposal. It was just a chaotic, impatient declaration because I couldn't wait another second. Our story isn't a fairytale. It's full of chaos, laughter, and so much impatience. But it's perfectly us. And I've spent every day since trying to make up for my terrible timing by proposing to you a million times over. Mwahsssss to the birthday girlllll",
-        image: "https://media.discordapp.net/attachments/1280093329517838396/1419768198693130262/IMG_20250923_010139_413.jpg?ex=68d39e6c&is=68d24cec&hm=7bf49cdf3d4f0172e5583c53f1b433a4a1361a01b5db95c89fa42503a505a4a7&=&format=webp&width=448&height=797",
-        rotateHorizontal: true
-    },
-    {
-        id: "birthdays",
-        title: "My Birthdays with You",
-        date: "18th September",
-        description: "I've had a lot of birthdays in my life, but I can honestly say I had never felt so truly special until you came along. Before you, birthdays were just... days. They were fine, but they never felt like this. The last two birthdays you've given me have completely changed what the day means to me. I remember waking up and seeing everything you had planned, and it just completely blew me away. You didn't just get me a gift; you built entire worlds for me. The Discord servers, the custom edits, the curated songs you picked for me—it was more than just a gesture. It was you pouring your time, your creativity, and all of your love into making me feel like the most loved and blessed guy on the planet. I could feel your efforts and intentions in every single detail, and it made my heart feel so full. You made me feel seen and celebrated in a way I never even knew was possible. I'll never forget these past two birthdays, because they're a perfect example of why you're so incredible. And, just so you know, that rose you gave me? I treated that thing like a priceless relic. I kept it alive for three whole days! I was checking on it every few hours, and when it finally held on, I felt like a champion. Lesgooooooooo. Not to mention that this is nothing infront of what you have done for me on my birthdays. Just a small gesture for my pookie couch potato.",
-        image: "https://media.discordapp.net/attachments/1332460335017230336/1332464995166064852/SPOILER_IMG-20230123-WA0022.png?ex=68d26afa&is=68d1197a&hm=aada1727f2ac6b53476110cfad0d04ffcad604e3edf3a6fe9eeaa186ad31a449&=&format=webp&quality=lossless&width=629&height=629"
-    },
-    {
-        id: "love-game",
-        title: "\uD83D\uDC95 I Love You More Game \uD83D\uDC95",
-        date: "Right Now!",
-        description: "Let's settle this once and for all... who loves who more? \uD83D\uDE09",
-        image: null,
-        isGame: true
-    },
-    // Add active class to new page
-    const newPageElement = document.getElementById(pageId);
-    if (newPageElement) {
-        newPageElement.classList.add('active');
-        currentPage = pageId;
-        console.log('Successfully switched to:', pageId);
-    } else {
-        console.error('Page not found:', pageId);
     }
-}
+];
 
 // Page Navigation Functions
 function navigateToLanding() {
@@ -104,7 +73,6 @@ function navigateToMilestone(milestoneId) {
             switchPage('milestone-detail-page');
         }
     }
-}
 
 function navigateNext() {
     if (currentMilestoneIndex < milestones.length - 1) {
@@ -790,17 +758,4 @@ Features:
 ✅ Navigation buttons positioned below text content  
 ✅ Fixed "My Birthdays with You" image
 ✅ Updated birthday message with "yours cutupie"
-✅ Interactive "I Love You More" game
-✅ Image enlargement on click/tap
-✅ Mobile-optimized with touch gestures
-✅ Keyboard navigation support
-
-Navigation:
-- Click timeline milestones to view details
-- Use Previous/Next buttons or arrow keys
-- Press Escape to return to timeline
-- Swipe left/right on mobile
-- Click images to enlarge them
-
-Happy Birthday! 💕
 `);
