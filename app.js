@@ -372,31 +372,14 @@ function setupMilestoneClickHandlers() {
 
 // Setup additional animations
 function setupAnimations() {
-    // Animate elements when they come into view
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-    
-    const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.animation = 'fadeInUp 0.8s ease-out';
-                entry.target.style.opacity = '1';
-            }
-        });
-    }, observerOptions);
-    
-    // Observe milestone elements
+    // Animate elements when they come into view (no page switching)
     const milestoneElements = document.querySelectorAll('.milestone');
     milestoneElements.forEach(el => {
-        el.style.opacity = '0';
-        observer.observe(el);
+        el.style.opacity = '1';
+        el.style.animation = 'fadeInUp 0.8s ease-out';
     });
-    
     // Add sparkle effect to special elements
     addSparkleEffect();
-    
     // Animate balloons and petals continuously
     animateFloatingElements();
 }

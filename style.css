@@ -7,51 +7,92 @@
 
 .heart-shape {
   position: relative;
-  width: 400px;
-  height: 400px;
+  width: 320px;
+  height: 320px;
   margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
 }
 
 .heart-photo {
   position: absolute;
-  border-radius: 20px;
-  box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.12);
   cursor: pointer;
   transition: transform 0.2s;
+  object-fit: cover;
 }
 .heart-photo:hover {
   transform: scale(1.08);
   z-index: 2;
 }
 .heart-photo-1 {
-  top: 40px;
-  left: 50px;
-  width: 120px;
-  height: 160px;
+  top: 24px;
+  left: 60px;
+  width: 80px;
+  height: 100px;
 }
 .heart-photo-2 {
-  top: 40px;
-  right: 50px;
-  width: 120px;
-  height: 160px;
+  top: 24px;
+  right: 60px;
+  width: 80px;
+  height: 100px;
 }
 .heart-photo-3 {
-  top: 160px;
-  left: 140px;
-  width: 120px;
-  height: 160px;
+  top: 110px;
+  left: 120px;
+  width: 80px;
+  height: 100px;
 }
 .heart-photo-4 {
-  top: 220px;
+  top: 180px;
   left: 80px;
-  width: 100px;
-  height: 120px;
+  width: 60px;
+  height: 80px;
 }
 .heart-photo-5 {
-  top: 220px;
+  top: 180px;
   right: 80px;
-  width: 100px;
-  height: 120px;
+  width: 60px;
+  height: 80px;
+}
+
+@media (max-width: 600px) {
+  .heart-shape {
+    width: 220px;
+    height: 220px;
+  }
+  .heart-photo-1, .heart-photo-2, .heart-photo-3 {
+    width: 48px;
+    height: 60px;
+  }
+  .heart-photo-4, .heart-photo-5 {
+    width: 36px;
+    height: 48px;
+  }
+  .heart-photo-1 {
+    top: 12px;
+    left: 36px;
+  }
+  .heart-photo-2 {
+    top: 12px;
+    right: 36px;
+  }
+  .heart-photo-3 {
+    top: 60px;
+    left: 86px;
+  }
+  .heart-photo-4 {
+    top: 110px;
+    left: 56px;
+  }
+  .heart-photo-5 {
+    top: 110px;
+    right: 56px;
+  }
 }
 :root {
   /* Primitive Color Tokens */
