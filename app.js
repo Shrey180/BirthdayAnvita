@@ -265,6 +265,7 @@ function gameChoice(choice) {
                     navigateNext();
                 });
             }
+            // Only clear interval when both buttons are present
             if (playAgainBtn && nextMemoryBtn) clearInterval(interval);
         }, 100);
     } else if (choice === 'you') {
