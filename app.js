@@ -259,13 +259,15 @@ function gameChoice(choice) {
         gameResult.style.display = 'block';
         createHeartParticles(window.innerWidth / 2, window.innerHeight / 2);
         // Add event listener for Next Memory button
-        setTimeout(() => {
+        const nextMemoryBtnInterval = setInterval(() => {
             const nextMemoryBtn = document.getElementById('next-memory-btn');
             if (nextMemoryBtn) {
                 nextMemoryBtn.addEventListener('click', function(e) {
                     e.preventDefault();
+                    clearInterval(nextMemoryBtnInterval);
                     navigateNext();
                 });
+                clearInterval(nextMemoryBtnInterval);
             }
         }, 100);
     }
@@ -617,21 +619,44 @@ document.addEventListener('DOMContentLoaded', function() {
             navigateToTimeline();
         }
     });
-    // Add event listeners for I Love You More Game buttons
-    const youLoveMoreBtn = document.getElementById('you-love-more');
-    if (youLoveMoreBtn) {
-        youLoveMoreBtn.addEventListener('click', function(e) {
+    // Custom event delegation for game buttons
+    document.body.addEventListener('click', function(e) {
+        if (e.target && e.target.id === 'you-love-more') {
             e.preventDefault();
             gameChoice('you');
-        });
-    }
-    const iLoveMoreBtn = document.getElementById('i-love-more');
-    if (iLoveMoreBtn) {
-        iLoveMoreBtn.addEventListener('click', function(e) {
+        }
+        if (e.target && e.target.id === 'i-love-more') {
             e.preventDefault();
-            gameChoice('me');
-        });
-    }
+            if (typeof window.loveCount === 'undefined') window.loveCount = 0;
+            window.loveCount++;
+            const counterEl = document.getElementById('love-counter');
+            if (counterEl) counterEl.textContent = window.loveCount;
+            const teaseMessages = [
+                "Nope, I love you more! 😜",
+                "Try again, but I still win! 💖",
+                "You can't beat me! I love you more! 😘",
+                "Haha, nice try! My love > yours! 😂",
+                "Impossible! I love you the most! 💕",
+                "Keep clicking, but I'm still winning! 😏"
+            ];
+            const tease = teaseMessages[Math.floor(Math.random() * teaseMessages.length)];
+            const teaseEl = document.getElementById('love-tease');
+            if (teaseEl) teaseEl.textContent = tease;
+            createHeartParticles(window.innerWidth / 2, window.innerHeight / 2);
+        }
+        if (e.target && e.target.id === 'play-again-btn') {
+            e.preventDefault();
+            playAgain();
+        }
+        if (e.target && e.target.id === 'game-back-to-timeline') {
+            e.preventDefault();
+            navigateToTimeline();
+        }
+        if (e.target && e.target.id === 'next-memory-btn') {
+            e.preventDefault();
+            navigateNext();
+        }
+    });
     const playAgainBtn = document.getElementById('play-again-btn');
     if (playAgainBtn) {
         playAgainBtn.addEventListener('click', function(e) {
