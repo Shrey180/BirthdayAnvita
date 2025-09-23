@@ -175,9 +175,11 @@ function updateNavigationButtons(index) {
     if (index < milestones.length - 1) {
         nextBtn.style.display = 'inline-block';
         nextBtn.style.visibility = 'visible';
-        
         const nextMilestone = milestones[index + 1];
-        if (nextMilestone.id === 'birthday') {
+        // If current is 'official', next should be 'Next Memory' (not Play Game)
+        if (milestones[index].id === 'official' && nextMilestone.id === 'love-game') {
+            nextBtn.textContent = 'Next Memory →';
+        } else if (nextMilestone.id === 'birthday') {
             nextBtn.textContent = 'Birthday Surprise! →';
         } else if (nextMilestone.id === 'love-game') {
             nextBtn.textContent = 'Play Game →';
@@ -187,6 +189,13 @@ function updateNavigationButtons(index) {
     } else {
         nextBtn.style.display = 'none';
         nextBtn.style.visibility = 'hidden';
+    }
+
+    // Special: In 'My Birthdays', change previous button to 'Play Game'
+    if (milestones[index].id === 'birthdays') {
+        prevBtn.textContent = 'Play Game';
+    } else {
+        prevBtn.textContent = '← Previous Memory';
     }
 }
 
@@ -268,10 +277,10 @@ function gameChoice(choice) {
                 nextMemoryBtn.addEventListener('click', function(e) {
                     e.preventDefault();
                     clearInterval(interval);
-                    // Redirect to the second last milestone
-                    const secondLastMilestone = milestones[milestones.length - 2];
-                    if (secondLastMilestone && secondLastMilestone.id) {
-                        navigateToMilestone(secondLastMilestone.id);
+                    // Redirect to the last milestone (birthday)
+                    const lastMilestone = milestones[milestones.length - 1];
+                    if (lastMilestone && lastMilestone.id) {
+                        navigateToMilestone(lastMilestone.id);
                     }
                     setTimeout(() => {
                         window.scrollTo({ top: 0, behavior: 'smooth' });
