@@ -600,9 +600,7 @@ function createHeartParticles(x, y) {
 // Initialize the application when DOM is loaded
 // Navigate to timeline and show first milestone
 function navigateToTimeline() {
-    currentMilestoneIndex = 0;
-    loadMilestoneDetail(currentMilestoneIndex);
-    switchPage('milestone-detail-page');
+    switchPage('timeline-page');
 }
 
 // Initialize the application when DOM is loaded
