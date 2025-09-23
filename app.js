@@ -243,15 +243,30 @@ function gameChoice(choice) {
         window.loveCount++;
         const tease = teaseMessages[Math.floor(Math.random() * teaseMessages.length)];
         resultTitle.textContent = `I Love You More! Count: ${window.loveCount}`;
-        resultMessage.innerHTML = `<span id='love-timer'>Time: ${window.loveTimer}s</span><br>${tease}`;
+        resultMessage.innerHTML = `<span id='love-timer'>Time: ${window.loveTimer}s</span><br>${tease}<br><button class='btn btn-primary' id='play-again-btn'>Play Again! 😄</button><button class='btn btn-secondary' id='next-memory-btn'>Next Memory →</button>`;
         gameButtons.style.display = 'none';
         gameResult.style.display = 'block';
         createHeartParticles(window.innerWidth / 2, window.innerHeight / 2);
-        // Show buttons again after a short delay for more clicks
-        setTimeout(() => {
-            gameButtons.style.display = 'flex';
-            gameResult.style.display = 'none';
-        }, 1200);
+        // Add event listeners for Play Again and Next Memory buttons
+        const interval = setInterval(() => {
+            const playAgainBtn = document.getElementById('play-again-btn');
+            if (playAgainBtn) {
+                playAgainBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    clearInterval(interval);
+                    playAgain();
+                });
+            }
+            const nextMemoryBtn = document.getElementById('next-memory-btn');
+            if (nextMemoryBtn) {
+                nextMemoryBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    clearInterval(interval);
+                    navigateNext();
+                });
+            }
+            if (playAgainBtn && nextMemoryBtn) clearInterval(interval);
+        }, 100);
     } else if (choice === 'you') {
         resultTitle.textContent = "I know I love you more, smh 😂";
         resultMessage.innerHTML = `<span id='love-timer'>Time: ${window.loveTimer}s</span><br>Nice try, but we both know I love you more! You're stuck with my endless, overwhelming, completely over-the-top love! 💕<br><button class='btn btn-primary' id='next-memory-btn'>Next Memory →</button>`;
