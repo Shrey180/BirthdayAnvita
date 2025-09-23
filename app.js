@@ -559,7 +559,23 @@ document.addEventListener('DOMContentLoaded', function() {
     setupAnimations();
     addMagicTouches();
     optimizeAnimations();
-    
+
+    // Add event listeners for next/prev memory buttons
+    const nextBtn = document.getElementById('next-btn');
+    if (nextBtn) {
+        nextBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            navigateNext();
+        });
+    }
+    const prevBtn = document.getElementById('prev-btn');
+    if (prevBtn) {
+        prevBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            navigatePrevious();
+        });
+    }
+
     // Make sure all functions are available globally
     window.navigateToLanding = navigateToLanding;
     window.navigateToTimeline = navigateToTimeline;
@@ -570,7 +586,7 @@ document.addEventListener('DOMContentLoaded', function() {
     window.playAgain = playAgain;
     window.enlargeImage = enlargeImage;
     window.closeImageModal = closeImageModal;
-    
+
     console.log('Application initialized successfully');
 });
 
