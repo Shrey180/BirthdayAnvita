@@ -251,53 +251,36 @@ function gameChoice(choice) {
     ];
 
     if (choice === 'me') {
-        window.loveCount++;
+        if (!window._loveCountClicked) {
+            window.loveCount++;
+            window._loveCountClicked = true;
+        }
         const tease = teaseMessages[Math.floor(Math.random() * teaseMessages.length)];
         resultTitle.textContent = `I Love You More! Count: ${window.loveCount}`;
-    resultMessage.innerHTML = `<span id='love-timer'>Time: ${window.loveTimer}s</span><br>${tease}<br><button class='btn btn-secondary' id='next-memory-btn'>Next Memory →</button>`;
+        resultMessage.innerHTML = `<span id='love-timer'>Time: ${window.loveTimer}s</span><br>${tease}`;
         gameButtons.style.display = 'none';
         gameResult.style.display = 'block';
         createHeartParticles(window.innerWidth / 2, window.innerHeight / 2);
-        // Add event listeners for Play Again and Next Memory buttons
+        // Add event listener for Play Again button only
         const interval = setInterval(() => {
             const playAgainBtn = document.getElementById('play-again-btn');
             if (playAgainBtn) {
                 playAgainBtn.addEventListener('click', function(e) {
                     e.preventDefault();
                     clearInterval(interval);
+                    window._loveCountClicked = false;
                     playAgain();
                 });
+                clearInterval(interval);
             }
-            const nextMemoryBtn = document.getElementById('next-memory-btn');
-            if (nextMemoryBtn) {
-                nextMemoryBtn.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    clearInterval(interval);
-                    navigateNext();
-                });
-            }
-            // Only clear interval when both buttons are present
-            if (playAgainBtn && nextMemoryBtn) clearInterval(interval);
         }, 100);
     } else if (choice === 'you') {
         resultTitle.textContent = "I know I love you more, smh 😂";
-        resultMessage.innerHTML = `<span id='love-timer'>Time: ${window.loveTimer}s</span><br>Nice try, but we both know I love you more! You're stuck with my endless, overwhelming, completely over-the-top love! 💕<br><button class='btn btn-primary' id='next-memory-btn'>Next Memory →</button>`;
+        resultMessage.innerHTML = `<span id='love-timer'>Time: ${window.loveTimer}s</span><br>Nice try, but we both know I love you more! You're stuck with my endless, overwhelming, completely over-the-top love! 💕`;
         gameButtons.style.display = 'none';
         gameResult.style.display = 'block';
         createHeartParticles(window.innerWidth / 2, window.innerHeight / 2);
-        // Add event listener for Next Memory button
-        const nextMemoryBtnInterval = setInterval(() => {
-            const nextMemoryBtn = document.getElementById('next-memory-btn');
-            if (nextMemoryBtn) {
-                nextMemoryBtn.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    clearInterval(nextMemoryBtnInterval);
-                    // Always redirect to 'My Birthdays with You' milestone
-                    navigateToMilestone('birthdays');
-                });
-                clearInterval(nextMemoryBtnInterval);
-            }
-        }, 100);
+        // No Next Memory button, only Play Again
     }
 }
 
