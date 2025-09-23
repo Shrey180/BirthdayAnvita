@@ -276,14 +276,33 @@ function gameChoice(choice) {
         }, 100);
     } else if (choice === 'you') {
         resultTitle.textContent = "I know I love you more, smh 😂";
-        resultMessage.innerHTML = `<span id='love-timer'>Time: ${window.loveTimer}s</span><br>Nice try, but we both know I love you more! You're stuck with my endless, overwhelming, completely over-the-top love! 💕`;
+        resultMessage.innerHTML = `<span id='love-timer'>Time: ${window.loveTimer}s</span><br>Nice try, but we both know I love you more! You're stuck with my endless, overwhelming, completely over-the-top love! 💕<br><button class='btn btn-secondary' id='next-memory-btn'>Next Memory →</button>`;
         gameButtons.style.display = 'none';
         gameResult.style.display = 'block';
         createHeartParticles(window.innerWidth / 2, window.innerHeight / 2);
-        // After a short delay, redirect to the second last milestone
-        setTimeout(() => {
-            navigateToMilestone('birthdays');
-        }, 1200);
+        // Add event listener for Play Again and Next Memory buttons
+        const interval = setInterval(() => {
+            const playAgainBtn = document.getElementById('play-again-btn');
+            if (playAgainBtn) {
+                playAgainBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    clearInterval(interval);
+                    playAgain();
+                });
+            }
+            const nextMemoryBtn = document.getElementById('next-memory-btn');
+            if (nextMemoryBtn) {
+                nextMemoryBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    clearInterval(interval);
+                    navigateToMilestone('birthdays');
+                    setTimeout(() => {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }, 300);
+                });
+            }
+            if (playAgainBtn && nextMemoryBtn) clearInterval(interval);
+        }, 100);
     }
 }
 
@@ -358,12 +377,15 @@ function setupMilestoneClickHandlers() {
 
 // Setup additional animations
 function setupAnimations() {
-    // Animate elements when they come into view (no page switching)
+    // Animate elements when they come into view (no page switching, no navigation)
     const milestoneElements = document.querySelectorAll('.milestone');
     milestoneElements.forEach(el => {
         el.style.opacity = '1';
         el.style.animation = 'fadeInUp 0.8s ease-out';
     });
+    // Remove any scroll event listeners that could trigger navigation
+    window.onscroll = null;
+    document.onscroll = null;
     // Add sparkle effect to special elements
     addSparkleEffect();
     // Animate balloons and petals continuously

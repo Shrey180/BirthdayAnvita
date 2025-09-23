@@ -50,14 +50,14 @@
 .heart-photo-4 {
   top: 180px;
   left: 80px;
-  width: 60px;
-  height: 80px;
+  width: 80px;
+  height: 100px;
 }
 .heart-photo-5 {
   top: 180px;
   right: 80px;
-  width: 60px;
-  height: 80px;
+  width: 80px;
+  height: 100px;
 }
 
 @media (max-width: 600px) {
@@ -70,8 +70,8 @@
     height: 60px;
   }
   .heart-photo-4, .heart-photo-5 {
-    width: 36px;
-    height: 48px;
+    width: 48px;
+    height: 60px;
   }
   .heart-photo-1 {
     top: 12px;
@@ -1406,16 +1406,19 @@ body {
 
 .birthday-content {
   max-width: 900px;
-  padding: 2rem;
+  padding: 2rem 1rem 3rem 1rem;
   position: relative;
   z-index: 35;
+  margin-top: 3.5rem;
+}
 }
 
 .birthday-title {
   font-family: 'Sacramento', cursive;
   font-size: 4rem;
   color: var(--romantic-white);
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
+  margin-top: 1.5rem;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
   animation: glow 2s ease-in-out infinite alternate;
 }
