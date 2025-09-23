@@ -617,8 +617,14 @@ function navigateToMilestone(milestoneId) {
     const index = milestones.findIndex(m => m.id === milestoneId);
     if (index !== -1) {
         currentMilestoneIndex = index;
-        loadMilestoneDetail(currentMilestoneIndex);
-        switchPage('milestone-detail-page');
+        if (milestones[index].id === 'love-game') {
+            switchPage('love-game-page');
+        } else if (milestones[index].id === 'birthday') {
+            switchPage('birthday-page');
+        } else {
+            loadMilestoneDetail(currentMilestoneIndex);
+            switchPage('milestone-detail-page');
+        }
     }
 }
 
