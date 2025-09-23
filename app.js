@@ -557,6 +557,25 @@ function createHeartParticles(x, y) {
 
 // Initialize the application when DOM is loaded
 document.addEventListener('DOMContentLoaded', function() {
+    // Use event delegation for game buttons
+    document.body.addEventListener('click', function(e) {
+        if (e.target && e.target.id === 'you-love-more') {
+            e.preventDefault();
+            gameChoice('you');
+        }
+        if (e.target && e.target.id === 'i-love-more') {
+            e.preventDefault();
+            gameChoice('me');
+        }
+        if (e.target && e.target.id === 'play-again-btn') {
+            e.preventDefault();
+            playAgain();
+        }
+        if (e.target && e.target.id === 'game-back-to-timeline') {
+            e.preventDefault();
+            navigateToTimeline();
+        }
+    });
     // Add event listeners for I Love You More Game buttons
     const youLoveMoreBtn = document.getElementById('you-love-more');
     if (youLoveMoreBtn) {
