@@ -89,6 +89,8 @@ function navigateNext() {
             switchPage('birthday-page');
         } else if (nextMilestone.id === 'love-game') {
             switchPage('love-game-page');
+        } else if (nextMilestone.id === 'birthday') {
+            switchPage('birthday-page');
         } else {
             loadMilestoneDetail(currentMilestoneIndex);
             switchPage('milestone-detail-page');
@@ -277,7 +279,8 @@ function gameChoice(choice) {
                 nextMemoryBtn.addEventListener('click', function(e) {
                     e.preventDefault();
                     clearInterval(interval);
-                    // Directly show the birthday page
+                    // Set currentMilestoneIndex to last milestone for consistency
+                    currentMilestoneIndex = milestones.length - 1;
                     switchPage('birthday-page');
                     setTimeout(() => {
                         window.scrollTo({ top: 0, behavior: 'smooth' });
