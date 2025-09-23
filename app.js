@@ -281,7 +281,8 @@ function gameChoice(choice) {
                 nextMemoryBtn.addEventListener('click', function(e) {
                     e.preventDefault();
                     clearInterval(nextMemoryBtnInterval);
-                    navigateNext();
+                    // Redirect to 'My Birthdays with You' milestone
+                    navigateToMilestone('birthdays');
                 });
                 clearInterval(nextMemoryBtnInterval);
             }
@@ -616,6 +617,14 @@ function createHeartParticles(x, y) {
 
 // Initialize the application when DOM is loaded
 document.addEventListener('DOMContentLoaded', function() {
+    // Add event listener for image modal close button
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    if (closeModalBtn) {
+        closeModalBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            closeImageModal();
+        });
+    }
     // Use event delegation for game buttons
     document.body.addEventListener('click', function(e) {
         if (e.target && e.target.id === 'you-love-more') {
