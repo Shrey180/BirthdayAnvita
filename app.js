@@ -212,22 +212,38 @@ function gameChoice(choice) {
     const gameResult = document.getElementById('game-result');
     const resultTitle = document.getElementById('result-title');
     const resultMessage = document.getElementById('result-message');
-    
+
     if (!gameButtons || !gameResult || !resultTitle || !resultMessage) return;
-    
-    gameButtons.style.display = 'none';
-    gameResult.style.display = 'block';
-    
-    if (choice === 'you') {
-        resultTitle.textContent = "Wrong! But I love that you tried 😂";
-        resultMessage.textContent = "Nice try, but we both know I love you more! It's impossible for anyone to love someone as much as I love you. You're stuck with my endless, overwhelming, completely over-the-top love! 💕";
-    } else {
-        resultTitle.textContent = "CORRECT! You're so smart! 😍";
-        resultMessage.textContent = "Yes! I love you MORE! More than words can say, more than the stars in the sky, more than you could ever imagine! You're absolutely right, and I love you even more for knowing it! 💖✨";
+
+    // Use a static variable for the counter
+    if (typeof window.loveCount === 'undefined') {
+        window.loveCount = 0;
     }
-    
-    // Add some celebration effects
-    createHeartParticles(window.innerWidth / 2, window.innerHeight / 2);
+
+    if (choice === 'me') {
+        window.loveCount++;
+        resultTitle.textContent = `I Love You More! Count: ${window.loveCount}`;
+        resultMessage.textContent = `You keep clicking, and my love for you keeps growing! 💕 Click again to increase the count!`;
+        gameButtons.style.display = 'none';
+        gameResult.style.display = 'block';
+        createHeartParticles(window.innerWidth / 2, window.innerHeight / 2);
+        // Show buttons again after a short delay for more clicks
+        setTimeout(() => {
+            gameButtons.style.display = 'flex';
+            gameResult.style.display = 'none';
+        }, 1200);
+    } else if (choice === 'you') {
+        resultTitle.textContent = "I know I love you more, smh �";
+        resultMessage.textContent = "Nice try, but we both know I love you more! You're stuck with my endless, overwhelming, completely over-the-top love! �";
+        gameButtons.style.display = 'none';
+        gameResult.style.display = 'block';
+        createHeartParticles(window.innerWidth / 2, window.innerHeight / 2);
+        // Show buttons again after a short delay
+        setTimeout(() => {
+            gameButtons.style.display = 'flex';
+            gameResult.style.display = 'none';
+        }, 1800);
+    }
 }
 
 function playAgain() {
