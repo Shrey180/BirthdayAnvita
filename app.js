@@ -628,13 +628,8 @@ document.addEventListener('DOMContentLoaded', function() {
             navigateToTimeline();
         });
     }
-    // Timeline milestone click listeners
-    document.querySelectorAll('.milestone-item').forEach(function(item) {
-        item.addEventListener('click', function(e) {
-            const milestoneId = item.getAttribute('data-milestone');
-            navigateToMilestone(milestoneId);
-        });
-    });
+    // Setup milestone click handlers for timeline navigation
+    setupMilestoneClickHandlers();
     // Back to Timeline button in milestone detail
     const backToTimelineBtn = document.getElementById('back-to-timeline-btn');
     if (backToTimelineBtn) {
