@@ -5,12 +5,12 @@ var currentMilestoneIndex = 0;
 function switchPage(pageId) {
     const pages = document.querySelectorAll('.page');
     pages.forEach(page => {
-        if (page.id === pageId) {
-            page.classList.add('active');
-        } else {
-            page.classList.remove('active');
-        }
+        page.classList.remove('active');
     });
+    const targetPage = document.getElementById(pageId);
+    if (targetPage) {
+        targetPage.classList.add('active');
+    }
 }
 // Milestone data - Photo Gallery removed, 4th image fixed, navigation buttons positioned below text
 const milestones = [
