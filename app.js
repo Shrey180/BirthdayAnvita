@@ -595,6 +595,14 @@ function createHeartParticles(x, y) {
 }
 
 // Initialize the application when DOM is loaded
+// Navigate to timeline and show first milestone
+function navigateToTimeline() {
+    currentMilestoneIndex = 0;
+    loadMilestoneDetail(currentMilestoneIndex);
+    switchPage('milestone-detail-page');
+}
+
+// Initialize the application when DOM is loaded
 document.addEventListener('DOMContentLoaded', function() {
     // Robust event listener for Begin Our Story button
     const beginStoryBtn = document.getElementById('begin-story-btn');
