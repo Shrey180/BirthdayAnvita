@@ -158,6 +158,10 @@ function loadMilestoneDetail(index) {
         milestoneImageElement.src = milestone.image;
         milestoneImageElement.style.display = 'block';
         photoInstructionElement.style.display = 'none';
+        // Add click event to enlarge image
+        milestoneImageElement.onclick = function() {
+            enlargeImage(milestoneImageElement);
+        };
     } else if (photoInstructionElement && milestoneImageElement) {
         milestoneImageElement.style.display = 'none';
         photoInstructionElement.style.display = 'flex';
@@ -553,6 +557,28 @@ function createHeartParticles(x, y) {
 
 // Initialize the application when DOM is loaded
 document.addEventListener('DOMContentLoaded', function() {
+    // Add event listeners for I Love You More Game buttons
+    const youLoveMoreBtn = document.getElementById('you-love-more');
+    if (youLoveMoreBtn) {
+        youLoveMoreBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            gameChoice('you');
+        });
+    }
+    const iLoveMoreBtn = document.getElementById('i-love-more');
+    if (iLoveMoreBtn) {
+        iLoveMoreBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            gameChoice('me');
+        });
+    }
+    const playAgainBtn = document.getElementById('play-again-btn');
+    if (playAgainBtn) {
+        playAgainBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            playAgain();
+        });
+    }
     // Use event delegation for Back to Timeline button
     document.body.addEventListener('click', function(e) {
         const target = e.target;
