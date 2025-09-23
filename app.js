@@ -216,14 +216,34 @@ function gameChoice(choice) {
     if (!gameButtons || !gameResult || !resultTitle || !resultMessage) return;
 
     // Use a static variable for the counter
-    if (typeof window.loveCount === 'undefined') {
-        window.loveCount = 0;
+    // Counter and timer setup
+    if (typeof window.loveCount === 'undefined') window.loveCount = 0;
+    if (typeof window.loveTimer === 'undefined') {
+        window.loveTimer = 0;
+        if (!window.loveTimerInterval) {
+            window.loveTimerInterval = setInterval(() => {
+                window.loveTimer++;
+                const timerEl = document.getElementById('love-timer');
+                if (timerEl) timerEl.textContent = `Time: ${window.loveTimer}s`;
+            }, 1000);
+        }
     }
+
+    // Teasing messages
+    const teaseMessages = [
+        "Nope, I love you more! 😜",
+        "Try again, but I still win! 💖",
+        "You can't beat me! I love you more! 😘",
+        "Haha, nice try! My love > yours! 😂",
+        "Impossible! I love you the most! 💕",
+        "Keep clicking, but I'm still winning! 😏"
+    ];
 
     if (choice === 'me') {
         window.loveCount++;
+        const tease = teaseMessages[Math.floor(Math.random() * teaseMessages.length)];
         resultTitle.textContent = `I Love You More! Count: ${window.loveCount}`;
-        resultMessage.textContent = `You keep clicking, and my love for you keeps growing! 💕 Click again to increase the count!`;
+        resultMessage.innerHTML = `<span id='love-timer'>Time: ${window.loveTimer}s</span><br>${tease}`;
         gameButtons.style.display = 'none';
         gameResult.style.display = 'block';
         createHeartParticles(window.innerWidth / 2, window.innerHeight / 2);
@@ -233,16 +253,21 @@ function gameChoice(choice) {
             gameResult.style.display = 'none';
         }, 1200);
     } else if (choice === 'you') {
-        resultTitle.textContent = "I know I love you more, smh �";
-        resultMessage.textContent = "Nice try, but we both know I love you more! You're stuck with my endless, overwhelming, completely over-the-top love! �";
+        resultTitle.textContent = "I know I love you more, smh 😂";
+        resultMessage.innerHTML = `<span id='love-timer'>Time: ${window.loveTimer}s</span><br>Nice try, but we both know I love you more! You're stuck with my endless, overwhelming, completely over-the-top love! 💕<br><button class='btn btn-primary' id='next-memory-btn'>Next Memory →</button>`;
         gameButtons.style.display = 'none';
         gameResult.style.display = 'block';
         createHeartParticles(window.innerWidth / 2, window.innerHeight / 2);
-        // Show buttons again after a short delay
+        // Add event listener for Next Memory button
         setTimeout(() => {
-            gameButtons.style.display = 'flex';
-            gameResult.style.display = 'none';
-        }, 1800);
+            const nextMemoryBtn = document.getElementById('next-memory-btn');
+            if (nextMemoryBtn) {
+                nextMemoryBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    navigateNext();
+                });
+            }
+        }, 100);
     }
 }
 
