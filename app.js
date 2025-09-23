@@ -603,6 +603,21 @@ function navigateToTimeline() {
     switchPage('timeline-page');
 }
 
+// Load milestone detail when a timeline milestone is clicked
+function navigateToMilestone(milestoneId) {
+    const index = milestones.findIndex(m => m.id === milestoneId);
+    if (index !== -1) {
+        currentMilestoneIndex = index;
+        loadMilestoneDetail(currentMilestoneIndex);
+        switchPage('milestone-detail-page');
+    }
+}
+
+// Back to timeline from milestone detail
+function backToTimeline() {
+    switchPage('timeline-page');
+}
+
 // Initialize the application when DOM is loaded
 document.addEventListener('DOMContentLoaded', function() {
     // Robust event listener for Begin Our Story button
@@ -611,6 +626,21 @@ document.addEventListener('DOMContentLoaded', function() {
         beginStoryBtn.addEventListener('click', function(e) {
             e.preventDefault();
             navigateToTimeline();
+        });
+    }
+    // Timeline milestone click listeners
+    document.querySelectorAll('.milestone-item').forEach(function(item) {
+        item.addEventListener('click', function(e) {
+            const milestoneId = item.getAttribute('data-milestone');
+            navigateToMilestone(milestoneId);
+        });
+    });
+    // Back to Timeline button in milestone detail
+    const backToTimelineBtn = document.getElementById('back-to-timeline-btn');
+    if (backToTimelineBtn) {
+        backToTimelineBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            backToTimeline();
         });
     }
     // Add event listener for image modal close button
