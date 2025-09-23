@@ -553,14 +553,15 @@ function createHeartParticles(x, y) {
 
 // Initialize the application when DOM is loaded
 document.addEventListener('DOMContentLoaded', function() {
-    // Add event listener for Back to Timeline button
-    const backToTimelineBtn = document.getElementById('back-to-timeline-btn');
-    if (backToTimelineBtn) {
-        backToTimelineBtn.addEventListener('click', function(e) {
+    // Use event delegation for Back to Timeline button
+    document.body.addEventListener('click', function(e) {
+        const target = e.target;
+        if (target && target.id === 'back-to-timeline-btn') {
             e.preventDefault();
+            console.log('Back to Timeline button clicked');
             navigateToTimeline();
-        });
-    }
+        }
+    });
 
     // Add event listener for Relive Our Memories button (correct ID)
     const reliveBtn = document.getElementById('birthday-relive-memories');
