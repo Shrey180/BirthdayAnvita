@@ -613,6 +613,14 @@ function createHeartParticles(x, y) {
 
 // Initialize the application when DOM is loaded
 document.addEventListener('DOMContentLoaded', function() {
+    // Robust event listener for Begin Our Story button
+    const beginStoryBtn = document.getElementById('begin-story-btn');
+    if (beginStoryBtn) {
+        beginStoryBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            navigateToTimeline();
+        });
+    }
     // Add event listener for image modal close button
     const closeModalBtn = document.getElementById('close-modal-btn');
     if (closeModalBtn) {
