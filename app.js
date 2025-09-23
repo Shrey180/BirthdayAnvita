@@ -4,7 +4,7 @@ const milestones = [
         id: "first-met",
         title: "The Day We Met",
         date: "10th March 2024",
-        description: "My first memory of you is from Quora, of all places. I saw this super interesting profile with a name like Piesofpieces (still not sure about that one, hehehehe!). Your poems were so good that I couldn't stop thinking about them. I kept seeing your stuff, and I knew I had to make my move. So I messaged you, pretending I just \"happened\" to see your posts all the time. Turns out, it was the best excuse I ever made, because it led me to you 😉",
+        description: "My first memory of you is from Quora, of all places. I saw this super interesting profile with a name like Piesofpieces (still not sure about that one, hehehehe!). Your poems were so good that I couldn't stop thinking about them. I kept seeing your stuff, and I knew I had to make my move. So I messaged you, pretending I just 'happened' to see your posts all the time. Turns out, it was the best excuse I ever made, because it led me to you 😉",
         image: "https://media.discordapp.net/attachments/1280093329517838396/1419754862325010532/image.png?ex=68d2e940&is=68d197c0&hm=af91ef96641767e774bc7f4121af4d6462016bcca0635ff36ca794363999ce2f&=&format=webp&quality=lossless&width=807&height=460"
     },
     {
@@ -18,22 +18,22 @@ const milestones = [
         id: "first-kiss",
         title: "First Kiss", 
         date: "soon irl 🥀",
-        description: "It's funny to think that we've never actually met in person. Not yet. But in a way, we've already had our first kiss—and our second, and our hundredth. Every day, when you send that simple \"mwah\" after a day, it's not just a cute message. It's a promise, a little piece of your affection sent straight to me across all those miles. Each one lands right here in my heart and feels more real than you can imagine. It's the closest thing to a kiss I've ever had, and it makes the distance between us feel a little bit smaller. These little digital kisses are building up so much anticipation for the day we finally close that gap and have our real first kiss. And I can't wait to see you mwah me in real life 😭.",
+        description: "It's funny to think that we've never actually met in person. Not yet. But in a way, we've already had our first kiss—and our second, and our hundredth. Every day, when you send that simple 'mwah' after a day, it's not just a cute message. It's a promise, a little piece of your affection sent straight to me across all those miles. Each one lands right here in my heart and feels more real than you can imagine. It's the closest thing to a kiss I've ever had, and it makes the distance between us feel a little bit smaller. These little digital kisses are building up so much anticipation for the day we finally close that gap and have our real first kiss. And I can't wait to see you mwah me in real life 😭.",
         image: "https://media.discordapp.net/attachments/1280093329517838396/1419764357763694744/image.png?ex=68d2f218&is=68d1a098&hm=79542a58fba2ca8e8ef502bbc5383d445f695853daf0856c20d4bd3bc45d9ebf&=&format=webp&quality=lossless&width=494&height=342"
     },
     {
         id: "official",
         title: "Becoming Official",
         date: "do we really need that 🥰", 
-        description: "I'll never, ever forget the day you proposed to me. You were so brave and I was so… well, me. When you told me what you were feeling, I panicked. My brain went into overdrive and I told you to wait for a few months until I was \"ready.\" It was the most unromantic response in the history of romance, and I know I'll never live that down. But in my defense, I was already so incredibly yours. I was just so impatient to make it my idea, to be the one to shout it from the rooftops. I tried to be patient for a few weeks, but honestly, I couldn't handle it. Every day felt like a month. I was so excited to tell the entire world that you were mine that I couldn't even bother with a grand gesture. I just \"declared\" our relationship in the most unceremonious, unromantic way possible. It wasn't a planned speech or a fancy proposal. It was just a chaotic, impatient declaration because I couldn't wait another second. Our story isn't a fairytale. It's full of chaos, laughter, and so much impatience. But it's perfectly us. And I've spent every day since trying to make up for my terrible timing by proposing to you a million times over. Mwahsssss to the birthday girlllll",
+        description: "I'll never, ever forget the day you proposed to me. You were so brave and I was so… well, me. When you told me what you were feeling, I panicked. My brain went into overdrive and I told you to wait for a few months until I was 'ready.' It was the most unromantic response in the history of romance, and I know I'll never live that down. But in my defense, I was already so incredibly yours. I was just so impatient to make it my idea, to be the one to shout it from the rooftops. I tried to be patient for a few weeks, but honestly, I couldn't handle it. Every day felt like a month. I was so excited to tell the entire world that you were mine that I couldn't even bother with a grand gesture. I just 'declared' our relationship in the most unceremonious, unromantic way possible. It wasn't a planned speech or a fancy proposal. It was just a chaotic, impatient declaration because I couldn't wait another second. Our story isn't a fairytale. It's full of chaos, laughter, and so much impatience. But it's perfectly us. And I've spent every day since trying to make up for my terrible timing by proposing to you a million times over. Mwahsssss to the birthday girlllll",
         image: "https://media.discordapp.net/attachments/1280093329517838396/1419768198693130262/IMG_20250923_010139_413.jpg?ex=68d39e6c&is=68d24cec&hm=7bf49cdf3d4f0172e5583c53f1b433a4a1361a01b5db95c89fa42503a505a4a7&=&format=webp&width=448&height=797",
         rotateHorizontal: true
     },
     {
         id: "love-game",
-        title: "💕 I Love You More Game 💕",
+        title: "\uD83D\uDC95 I Love You More Game \uD83D\uDC95",
         date: "Right Now!",
-        description: "Let's settle this once and for all... who loves who more? 😉",
+        description: "Let's settle this once and for all... who loves who more? \uD83D\uDE09",
         image: null,
         isGame: true
     },
@@ -44,35 +44,6 @@ const milestones = [
         description: "I've had a lot of birthdays in my life, but I can honestly say I had never felt so truly special until you came along. Before you, birthdays were just... days. They were fine, but they never felt like this. The last two birthdays you've given me have completely changed what the day means to me. I remember waking up and seeing everything you had planned, and it just completely blew me away. You didn't just get me a gift; you built entire worlds for me. The Discord servers, the custom edits, the curated songs you picked for me—it was more than just a gesture. It was you pouring your time, your creativity, and all of your love into making me feel like the most loved and blessed guy on the planet. I could feel your efforts and intentions in every single detail, and it made my heart feel so full. You made me feel seen and celebrated in a way I never even knew was possible. I'll never forget these past two birthdays, because they're a perfect example of why you're so incredible. And, just so you know, that rose you gave me? I treated that thing like a priceless relic. I kept it alive for three whole days! I was checking on it every few hours, and when it finally held on, I felt like a champion. Lesgooooooooo. Not to mention that this is nothing infront of what you have done for me on my birthdays. Just a small gesture for my pookie couch potato.",
         image: "https://media.discordapp.net/attachments/1332460335017230336/1332464995166064852/SPOILER_IMG-20230123-WA0022.png?ex=68d26afa&is=68d1197a&hm=aada1727f2ac6b53476110cfad0d04ffcad604e3edf3a6fe9eeaa186ad31a449&=&format=webp&quality=lossless&width=629&height=629"
     },
-    }
-];
-
-// Page Navigation Functions
-function navigateToLanding() {
-    console.log('Navigating to landing page');
-    switchPage('landing-page');
-}
-
-function navigateToTimeline() {
-    console.log('Navigating to timeline page');
-    switchPage('timeline-page');
-}
-
-function navigateToMilestone(milestoneId) {
-    const milestoneIndex = milestones.findIndex(m => m.id === milestoneId);
-    if (milestoneIndex !== -1) {
-        currentMilestoneIndex = milestoneIndex;
-        
-        // Special handling for birthday milestone
-        if (milestoneId === 'birthday') {
-            switchPage('birthday-page');
-        } else if (milestoneId === 'love-game') {
-            switchPage('love-game-page');
-        } else {
-            loadMilestoneDetail(milestoneIndex);
-            switchPage('milestone-detail-page');
-        }
-    }
 
 function navigateNext() {
     if (currentMilestoneIndex < milestones.length - 1) {
