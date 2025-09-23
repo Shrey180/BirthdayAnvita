@@ -562,8 +562,8 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Add event listener for Relive Our Memories button (assume last page has id 'relive-btn')
-    const reliveBtn = document.querySelector('button:contains("Relive Our Memories")');
+    // Add event listener for Relive Our Memories button (correct ID)
+    const reliveBtn = document.getElementById('birthday-relive-memories');
     if (reliveBtn) {
         reliveBtn.addEventListener('click', function(e) {
             e.preventDefault();
@@ -571,7 +571,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Add event listener for Start Over button (assume last page has id 'birthday-start-over')
+    // Add event listener for Start Over button (correct ID)
     const startOverBtn = document.getElementById('birthday-start-over');
     if (startOverBtn) {
         startOverBtn.addEventListener('click', function(e) {
