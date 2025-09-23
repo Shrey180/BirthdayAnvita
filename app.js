@@ -1,4 +1,7 @@
 // Robust page switching function
+// Global milestone index
+var currentMilestoneIndex = 0;
+
 function switchPage(pageId) {
     const pages = document.querySelectorAll('.page');
     pages.forEach(page => {
