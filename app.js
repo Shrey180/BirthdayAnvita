@@ -295,7 +295,11 @@ function gameChoice(choice) {
                 nextMemoryBtn.addEventListener('click', function(e) {
                     e.preventDefault();
                     clearInterval(interval);
-                    navigateToMilestone('birthdays');
+                    // Redirect to the second last milestone
+                    const secondLastMilestone = milestones[milestones.length - 2];
+                    if (secondLastMilestone && secondLastMilestone.id) {
+                        navigateToMilestone(secondLastMilestone.id);
+                    }
                     setTimeout(() => {
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                     }, 300);
@@ -383,9 +387,18 @@ function setupAnimations() {
         el.style.opacity = '1';
         el.style.animation = 'fadeInUp 0.8s ease-out';
     });
-    // Remove any scroll event listeners that could trigger navigation
+    // Remove any scroll/wheel event listeners that could trigger navigation
     window.onscroll = null;
     document.onscroll = null;
+    window.onwheel = null;
+    document.onwheel = null;
+    // Defensive: block page switching on scroll/wheel
+    window.addEventListener('scroll', function(e) {
+        e.stopImmediatePropagation();
+    }, true);
+    window.addEventListener('wheel', function(e) {
+        e.stopImmediatePropagation();
+    }, true);
     // Add sparkle effect to special elements
     addSparkleEffect();
     // Animate balloons and petals continuously
