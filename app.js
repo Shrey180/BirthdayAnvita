@@ -280,7 +280,10 @@ function gameChoice(choice) {
         gameButtons.style.display = 'none';
         gameResult.style.display = 'block';
         createHeartParticles(window.innerWidth / 2, window.innerHeight / 2);
-        // No Next Memory button, only Play Again
+        // After a short delay, redirect to the second last milestone
+        setTimeout(() => {
+            navigateToMilestone('birthdays');
+        }, 1200);
     }
 }
 
